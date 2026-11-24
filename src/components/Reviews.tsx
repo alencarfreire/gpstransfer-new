@@ -95,7 +95,7 @@ export default function Reviews({ maianaAvatar }: ReviewsProps) {
           </h2>
           <p className="text-subtitle-2 font-medium text-balance max-lg:text-center max-md:text-mobile-subtitle-1">
             Oferecemos uma gama completa de soluções de transfer projetadas para
-            tornar sua viagem perfeita e inesquecívei
+            tornar sua viagem perfeita e inesquecível
           </p>
           <p className="text-[10px] mt-4 max-lg:text-center">
             Avaliações extraídas do{" "}

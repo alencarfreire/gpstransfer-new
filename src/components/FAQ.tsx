@@ -27,7 +27,7 @@ export default function FAQ({ faqImage }: FAQProps) {
 
   const faqData = [
     {
-      question: "Por que contratar um Transfer de forma atencipada?",
+      question: "Por que contratar um Transfer de forma antecipada?",
       answer:
         "Garantia de que você será atendido com horário agendado, tranquilidade, atendimento exclusivo e um melhor valor.",
     },
@@ -35,7 +35,7 @@ export default function FAQ({ faqImage }: FAQProps) {
       question:
         "Em Porto Seguro não tem Uber, 99 ou outro aplicativo de transporte?",
       answer:
-        "Tem sim, porém com cobertura limitada e vários cancelamentos até conseguir uma corrida. Os aplicativos de corrida funcionam somente no Centro e Orla norte de Porto Seguro, para outros destinos como Arraial d'Ajuda, Club Med, Trancoso e Caraíva, o ideal é contratar um Transfer.",
+        "Tem sim, porém com cobertura limitada e vários cancelamentos até conseguir uma corrida. Os aplicativos de corrida funcionam somente no Centro e Orla Norte de Porto Seguro, para outros destinos como Arraial d'Ajuda, Club Med, Trancoso e Caraíva, o ideal é contratar um Transfer.",
     },
     {
       question: "Vocês buscam no Hotel ou no Aeroporto pela madrugada?",
@@ -55,7 +55,7 @@ export default function FAQ({ faqImage }: FAQProps) {
       id="faq"
     >
       <h2 className="text-title-2 text-center font-bold max-w-[600px] max-md:text-mobile-title-1">
-        Ficou com dúvidas? Veja as peguntas frequentes...
+        Ficou com dúvidas? Veja as perguntas frequentes...
       </h2>
       <div className="flex justify-between items-center max-2xl:gap-[100px] gap-[148px] flex-wrap max-md:gap-10 max-xl:justify-center">
         <div className="max-md:w-[300px] w-[400px] max-h-[803px]">
