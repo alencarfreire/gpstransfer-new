@@ -4,6 +4,64 @@ import {
   GoogleTagmanager,
   GoogleTagmanagerNoscript,
 } from "@digi4care/astro-google-tagmanager";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  structuredData?: Record<string, unknown>[];
+}
+
+const {
+  title = "Transfer Aeroporto Porto Seguro, Trancoso, Arraial e Caraíva | GPS Transfer",
+  description = "Transfer privativo do Aeroporto de Porto Seguro para Trancoso, Arraial d'Ajuda, Caraíva, Praia do Espelho, Club Med e região. Atendimento 24h, pontualidade e orçamento rápido no WhatsApp.",
+  ogImage = "/og-image.jpg",
+  structuredData = [],
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL("https://www.gpstransfer.com.br");
+const normalizedPath =
+  Astro.url.pathname === "/"
+    ? "/"
+    : Astro.url.pathname.replace(/\/+$/, "");
+const canonicalURL = new URL(normalizedPath, siteUrl).toString();
+const ogImageURL = new URL(ogImage, siteUrl).toString();
+
+const localBusinessSchema: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": ["TaxiService", "LocalBusiness"],
+  name: "GPS Transfer",
+  url: "https://www.gpstransfer.com.br/",
+  image: ogImageURL,
+  telephone: "+55-73-99834-4769",
+  description:
+    "Empresa especializada em transfer privativo agendado do Aeroporto de Porto Seguro para Arraial d'Ajuda, Trancoso, Club Med Trancoso, Praia do Espelho, Caraíva, Santa Cruz Cabrália, Santo André e região.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Porto Seguro",
+    addressRegion: "BA",
+    addressCountry: "BR",
+  },
+  areaServed: [
+    "Aeroporto de Porto Seguro",
+    "Porto Seguro",
+    "Arraial d'Ajuda",
+    "Trancoso",
+    "Club Med Trancoso",
+    "Praia do Espelho",
+    "Caraíva",
+    "Santa Cruz Cabrália",
+    "Santo André",
+  ].map((name) => ({ "@type": "Place", name })),
+  sameAs: [
+    "https://www.instagram.com/gpstransfer/",
+    "https://www.tripadvisor.com.br/Attraction_Review-g616327-d25427668-Reviews-GPS_Transfer-Arraial_d_Ajuda_Porto_Seguro_State_of_Bahia.html",
+  ],
+  award: "TripAdvisor Travelers' Choice Awards",
+  availableLanguage: ["Portuguese"],
+};
+
+const jsonLdItems = [localBusinessSchema, ...structuredData];
 ---
 
 <!doctype html>
@@ -13,29 +71,43 @@ import {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <title>
-      Transfer Club Med Trancoso, Trancoso, Caraíva, Porto Seguro | GPS Transfer
-    </title>
+    <title>{title}</title>
+    <link rel="canonical" href={canonicalURL} />
     <GoogleTagmanager id="GTM-5ZL5QX3" />
-    <meta
-      name="description"
-      content="Transfer privativo do aeroporto de Porto Seguro para Trancoso, Club Med, Caraíva, Arraial d'Ajuda e região. Pontualidade, conforto e orçamento rápido no WhatsApp."
-    />
-    <meta
-      property="og:description"
-      content="Transfer Club Med Trancoso, Trancoso, Caraíva, Porto Seguro. A GPS Transfer é uma empresa especializada em transfer de aeroporto para hotéis e pousadas em Trancoso, Caraíva, Porto Seguro e região."
-    />
+    <meta name="description" content={description} />
     <meta
       name="keywords"
-      content="Transfer Club Med Trancoso, Trancoso, Caraíva, Porto Seguro, GPS Transfer"
+      content="Transfer Aeroporto Porto Seguro, Transfer Porto Seguro, Transfer Trancoso, Transfer Arraial d'Ajuda, Transfer Caraíva, Transfer Praia do Espelho, Transfer Club Med Trancoso, GPS Transfer"
     />
     <meta name="author" content="Vinícius de Alencar Freire" />
-    <meta property="og:image" content="https://i.imgur.com/VyyElng.png" />
-    <meta property="og:url" content="https://gpstransfer.com.br" />
+
+    <meta property="og:site_name" content="GPS Transfer" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:url" content={canonicalURL} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    {
+      jsonLdItems.map((schema) => (
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify(schema)}
+        />
+      ))
+    }
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
