@@ -4,80 +4,129 @@ import arraialdAjuda from '../assets/arraial-d-ajuda.jpg';
 import santaCruzCabralia from '../assets/santa-cruz-cabralia.jpg';
 import trancoso from '../assets/trancoso.png';
 import caraiva from '../assets/caraiva.jpg';
+import praiaDoEspelho from '../assets/praia-do-espelho.webp';
 import clubMedTrancoso from '../assets/club-med-trancoso.jpeg';
 import aeroporto from '../assets/aeroporto.png';
 import portoSeguro from '../assets/porto-seguro.jpeg';
 import santoAndre from '../assets/santo-andre-campo-bahia.jpg';
+import ButtonCTA from './ui/ButtonCTA';
 
 const locals = [
   {
+    id: "arraial",
     name: "Arraial d'Ajuda",
     description:
       "Arraial d'Ajuda fica cerca de 10km do Aeroporto e 7km do Centro de Porto Seguro, mais o trajeto de balsa que é cerca de 15 minutos, conhecida por sua história e praias paradisíacas, é um dos melhores locais de hospedagem da região.",
     imagem: arraialdAjuda,
+    message:
+      "Olá, vim pelo site e gostaria de um orçamento de transfer privativo para Arraial d'Ajuda.",
   },
   {
+    id: "club-med",
     name: "Club Med Trancoso",
     description:
       "O Club Med Trancoso fica cerca de 30km do Aeroporto e 25km do Centro de Porto Seguro, mais o trajeto de balsa que é cerca de 15 minutos. Local de hospedagem de alto padrão, All Inclusive.",
     imagem: clubMedTrancoso,
+    message:
+      "Olá, vim pelo site e gostaria de um orçamento de transfer privativo para o Club Med Trancoso.",
   },
   {
+    id: "trancoso",
     name: "Trancoso",
     description:
       "Trancoso fica cerca de 35km do Aeroporto e 30km do Centro de Porto Seguro, mais o trajeto de balsa que é cerca de 15 minutos, em um dos seus trajetos mais curtos, porém também possui o trajeto sem balsa, que é cerca de 78km do Aeroporto e 80km do Centro de Porto Seguro, esse trajeto de maior quilometragem geralmente é o mais indicado em época de alta temporada, devido ao tempo perdido na fila da balsa, podendo chegar entre 2 horas e 4 horas de fila.",
     imagem: trancoso,
+    message:
+      "Olá, vim pelo site e gostaria de um orçamento de transfer privativo para Trancoso.",
   },
   {
+    id: "praia-do-espelho",
+    name: "Praia do Espelho",
+    description:
+      "A Praia do Espelho fica cerca de 55km do Aeroporto de Porto Seguro pelo trajeto com balsa (cerca de 15 minutos de travessia) ou cerca de 100km pela rota sem balsa — além de estar a cerca de 25km de Trancoso. Com falésias e piscinas naturais entre as mais bonitas do Brasil, o transfer privativo garante conforto, pontualidade e a melhor escolha de rota na ida e na volta.",
+    imagem: praiaDoEspelho,
+    message:
+      "Olá, vim pelo site e gostaria de um orçamento de transfer privativo para a Praia do Espelho.",
+  },
+  {
+    id: "caraiva",
     name: "Caraíva",
     description:
       "Caraíva fica cerca de 75km do Aeroporto e 80km do Centro de Porto Seguro, mais o trajeto de balsa que é cerca de 15 minutos, em um dos trajetos mais longos, porém também possui o trajeto sem balsa, que é cerca de 130km do Aeroporto e 135km do Centro de Porto Seguro, esse trajeto de maior quilometragem geralmente é o mais indicado em época de alta temporada, devido ao tempo perdido na fila da balsa, podendo chegar entre 2 horas e 4 horas de fila.",
     imagem: caraiva,
+    message:
+      "Olá, vim pelo site e gostaria de um orçamento de transfer privativo para Caraíva.",
   },
   {
+    id: "santa-cruz-cabralia",
     name: "Santa Cruz Cabrália",
     description:
       "Santa Cruz Cabrália fica cerca de 25km do Aeroporto e 23km do Centro de Porto Seguro, apesar de ser perto, em alta temporada esse trajeto pode demorar cerca de 1 hora e 30 minutos ou mais, fora da alta temporada esse trajeto é feito em cerca de 30 minutos.",
     imagem: santaCruzCabralia,
+    message:
+      "Olá, vim pelo site e gostaria de um orçamento de transfer privativo para Santa Cruz Cabrália.",
   },
   {
+    id: "aeroporto",
     name: "Aeroporto de Porto Seguro",
     description:
       "O Aeroporto de Porto Seguro fica localizado a 5 minutos do centro da cidade. É um aeroporto pequeno, mas existem meses que recebe mais de mil voos. Agende o seu Transfer e não corra o risco de perder o seu voo por conta de atrasos.",
     imagem: aeroporto,
+    message:
+      "Olá, vim pelo site e gostaria de um orçamento de transfer privativo no Aeroporto de Porto Seguro.",
   },
   {
+    id: "santo-andre",
     name: "Santo André",
     description:
       "Santo André fica cerca de 38km do Aeroporto e 36km do Centro de Porto Seguro, mais o trajeto de balsa que é cerca de 15 minutos.",
     imagem: santoAndre,
+    message:
+      "Olá, vim pelo site e gostaria de um orçamento de transfer privativo para Santo André.",
   },
   {
+    id: "porto-seguro",
     name: "Outro lugar de Porto Seguro?",
     description:
       "Levamos você para qualquer local de Porto Seguro e região. É só entrar em contato, nos falar para onde quer ir e passamos o orçamento.",
     imagem: portoSeguro,
+    message:
+      "Olá, vim pelo site e gostaria de um orçamento de transfer privativo em Porto Seguro e região.",
   },
 ];
 ---
 
-<section class="bg-cream-lite">
+<section id="destinos" class="bg-cream-lite pb-16 scroll-mt-10">
   <div class="mx-auto max-w-[1440px] px-[100px] max-md:px-[20px]">
-    <div class="flex flex-wrap gap-6 justify-between max-2xl:justify-center">
+    <h2 class="sr-only">Principais destinos atendidos</h2>
+    <div class="flex flex-wrap gap-8 justify-between max-2xl:justify-center">
       {locals.map((local) => (
-        <div class="max-w-[600px] max-xl:w-full">
-          <Image
-            src={local.imagem}
-            alt={local.name}
-            class="max-h-[400px] w-full object-cover rounded-2xl mb-5 mt-5 max-md:h-[300px]"
-          />
-          <h4 class="text-title-3 font-semibold max-md:text-mobile-title-1">
-            {local.name}
-          </h4>
-          <p class="text-text-1 text-balance mb-5">
-            {local.description}
-          </p>
-        </div>
+        <article
+          id={local.id}
+          class="max-w-[600px] max-xl:w-full flex flex-col justify-between scroll-mt-24"
+        >
+          <div>
+            <Image
+              src={local.imagem}
+              alt={`Transfer privativo para ${local.name}`}
+              class="max-h-[400px] h-[360px] w-full object-cover rounded-2xl mb-5 mt-5 max-md:h-[300px]"
+            />
+            <h3 class="text-title-3 font-semibold max-md:text-mobile-title-1 mb-2">
+              {local.name}
+            </h3>
+            <p class="text-text-1 text-balance mb-5">
+              {local.description}
+            </p>
+          </div>
+          <div class="mb-4">
+            <ButtonCTA
+              text="Cotar no WhatsApp"
+              ctaLocation="destinos"
+              destination={local.id}
+              message={local.message}
+            />
+          </div>
+        </article>
       ))}
     </div>
   </div>

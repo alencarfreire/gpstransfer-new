@@ -4,7 +4,6 @@ import ArrowRight from "../assets/arrow-right.svg";
 import Quote from "../assets/quote.svg";
 import BrunaAvatar from "../assets/bruna-avatar.svg";
 import PauloAvatar from "../assets/paulo-avatar.svg";
-import ButtonCTA from "./ui/ButtonCTA";
 
 interface OptimizedImage {
   src: string;
@@ -16,7 +15,7 @@ interface Review {
   name: string;
   location: string;
   review: string;
-  image: { src: string };
+  image: { src: string; width?: number; height?: number };
 }
 
 interface ReviewsProps {
@@ -71,12 +70,10 @@ export default function Reviews({ maianaAvatar }: ReviewsProps) {
     setStartIndex((prev) => (prev + 1) % clientsReviews.length);
   };
 
-  // Calcula os índices dos reviews visíveis
   const visibleIndices = isMobile
     ? [startIndex]
     : [startIndex, (startIndex + 1) % clientsReviews.length];
 
-  // Aplica animação apenas nos reviews visíveis
   const getAnimationClass = () => {
     if (direction === "left") return "animate-slide-from-left";
     if (direction === "right") return "animate-slide-from-right";
@@ -85,7 +82,7 @@ export default function Reviews({ maianaAvatar }: ReviewsProps) {
 
   return (
     <section
-      className="bg-gradient-to-r from-black via-[#424242] to-black mt-[120px] mb-20"
+      className="bg-gradient-to-r from-black via-[#424242] to-black mt-[120px] mb-20 scroll-mt-10"
       id="avaliacoes"
     >
       <div className="mx-auto max-w-[1440px] px-[100px] max-md:px-[20px] flex py-40 justify-between flex-wrap max-lg:justify-center">
@@ -103,28 +100,35 @@ export default function Reviews({ maianaAvatar }: ReviewsProps) {
               href="https://www.tripadvisor.com.br/Attraction_Review-g616327-d25427668-Reviews-GPS_Transfer-Arraial_d_Ajuda_Porto_Seguro_State_of_Bahia.html"
               className="text-green-600 font-bold"
               target="_blank"
+              rel="noopener noreferrer"
             >
               TripAdvisor.
             </a>
           </p>
           <div className="flex gap-3 mt-[50px] max-md:justify-center">
             <button
+              type="button"
               onClick={handlePrevious}
-              className="transition-transform hover:scale-110 focus:outline-none"
+              aria-label="Avaliação anterior"
+              className="transition-transform hover:scale-110 focus:outline-none cursor-pointer"
             >
               <img
                 src={ArrowLeft.src}
-                alt="Anterior"
+                alt=""
+                aria-hidden="true"
                 className="w-[40px] h-[40px]"
               />
             </button>
             <button
+              type="button"
               onClick={handleNext}
-              className="transition-transform hover:scale-110 focus:outline-none"
+              aria-label="Próxima avaliação"
+              className="transition-transform hover:scale-110 focus:outline-none cursor-pointer"
             >
               <img
                 src={ArrowRight.src}
-                alt="Próximo"
+                alt=""
+                aria-hidden="true"
                 className="w-[40px] h-[40px]"
               />
             </button>
@@ -139,13 +143,18 @@ export default function Reviews({ maianaAvatar }: ReviewsProps) {
                 key={index}
               >
                 <div>
-                  <img src={Quote.src} alt="" className="w-[24px] h-[24px]" />
+                  <img
+                    src={Quote.src}
+                    alt=""
+                    aria-hidden="true"
+                    className="w-[24px] h-[24px]"
+                  />
                   <p className="text-balance mt-4">{review.review}</p>
                 </div>
                 <div className="flex gap-3 items-center mt-4">
                   <img
                     src={review.image.src}
-                    alt=""
+                    alt={`Foto de ${review.name}`}
                     className="w-[40px] h-[40px] rounded-full"
                   />
                   <div>

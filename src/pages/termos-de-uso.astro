@@ -1,0 +1,132 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="Termos de Uso | GPS Transfer"
+  description="Condições de agendamento, acompanhamento de atrasos de voo, reagendamento, rotas e atendimento oficial da GPS Transfer em Porto Seguro e região."
+>
+  <Header client:load />
+  <main class="mx-auto max-w-[1440px] px-[100px] max-md:px-[20px] my-16 max-md:my-10">
+    <article class="bg-cream-lite rounded-3xl p-12 max-md:p-6 max-w-[920px] mx-auto flex flex-col gap-6">
+      <header class="border-b border-[#E5E5E5] pb-6">
+        <p class="text-text-2 uppercase tracking-wider text-gray-dark font-semibold mb-2">
+          Institucional — GPS Transfer
+        </p>
+        <h1 class="text-title-2 max-md:text-mobile-title-1 font-bold leading-[120%] text-black">
+          Termos de Uso e Condições de Agendamento
+        </h1>
+        <p class="text-text-2 text-gray-dark mt-3">
+          Última atualização: 12 de dezembro de 2026
+        </p>
+      </header>
+
+      <section class="flex flex-col gap-3">
+        <h2 class="text-subtitle-1 font-bold text-black">
+          1. Escopo dos serviços
+        </h2>
+        <p class="text-text-1 text-gray-dark leading-relaxed">
+          A GPS Transfer oferece serviços de transfer privativo agendado na região
+          de Porto Seguro (Bahia), atendendo trajetos entre o Aeroporto de Porto
+          Seguro (BPS), hotéis, pousadas, resorts e destinos como Arraial d'Ajuda,
+          Trancoso, Club Med Trancoso, Praia do Espelho, Caraíva, Santa Cruz
+          Cabrália, Santo André e região, para viajantes individuais, casais,
+          famílias, vans para grupos e eventos.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-3">
+        <h2 class="text-subtitle-1 font-bold text-black">
+          2. Cotação e confirmação de agendamento
+        </h2>
+        <p class="text-text-1 text-gray-dark leading-relaxed">
+          Todos os traslados funcionam mediante agendamento prévio confirmado via
+          WhatsApp oficial. O valor, o veículo compatível com o grupo, o local de
+          embarque e o horário são combinados previamente com transparência, sem
+          cobranças surpresas no momento do atendimento. Atendemos inclusive
+          horários de madrugada desde que previamente agendados.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-3">
+        <h2 class="text-subtitle-1 font-bold text-black">
+          3. Atrasos, antecipações e alterações de voo
+        </h2>
+        <p class="text-text-1 text-gray-dark leading-relaxed">
+          Para embarques no Aeroporto de Porto Seguro, recomendamos informar o
+          número do voo no momento da reserva. Caso ocorra atraso, antecipação ou
+          alteração de malha aérea pela companhia, o passageiro deve comunicar
+          imediatamente a nossa central pelo WhatsApp{" "}
+          <a
+            href="https://api.whatsapp.com/send?phone=5573998344769&text=Ol%C3%A1%2C%20preciso%20atualizar%20o%20hor%C3%A1rio%20do%20meu%20voo%20agendado."
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta-channel="whatsapp"
+            data-cta-location="termos"
+            class="text-green-700 font-semibold hover:underline"
+          >
+            (73) 99834-4769
+          </a>{" "}
+          assim que souber da mudança, para que possamos acompanhar a chegada e
+          reorganizar a recepção conforme as condições combinadas na reserva.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-3">
+        <h2 class="text-subtitle-1 font-bold text-black">
+          4. Rotas (com balsa ou sem balsa) e horários de embarque
+        </h2>
+        <p class="text-text-1 text-gray-dark leading-relaxed">
+          Para destinos ao sul do rio Buranhém (como Trancoso, Praia do Espelho e
+          Caraíva), existem trajetos via balsa e rotas terrestres alternativas sem
+          balsa — especialmente recomendadas em períodos de alta temporada para
+          evitar longas filas. A escolha da rota, os valores correspondentes e o
+          horário sugerido de saída para voos de retorno são acordados diretamente
+          no atendimento prévio.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-3">
+        <h2 class="text-subtitle-1 font-bold text-black">
+          5. Bagagens, passageiros e cancelamentos
+        </h2>
+        <p class="text-text-1 text-gray-dark leading-relaxed">
+          Para garantir o veículo adequado, informe corretamente a quantidade de
+          passageiros, crianças e volumes de bagagem ao solicitar o orçamento.
+          Pedidos de alteração de horário, reagendamento ou cancelamento devem ser
+          comunicados com antecedência pelo WhatsApp oficial, observando as
+          condições informadas na confirmação da reserva.
+        </p>
+      </section>
+
+      <section class="flex flex-col gap-3 border-t border-[#E5E5E5] pt-6">
+        <h2 class="text-subtitle-1 font-bold text-black">
+          6. Contato oficial
+        </h2>
+        <p class="text-text-1 text-gray-dark leading-relaxed">
+          Qualquer dúvida sobre reservas, trajetos ou estes Termos de Uso pode ser
+          esclarecida diretamente com a equipe da GPS Transfer:
+        </p>
+        <ul class="text-text-1 text-gray-dark flex flex-col gap-2">
+          <li>
+            <strong>WhatsApp / Telefone:</strong>{" "}
+            <a
+              href="tel:+5573998344769"
+              data-cta-channel="phone"
+              data-cta-location="termos"
+              class="text-green-700 font-semibold hover:underline"
+            >
+              (73) 99834-4769
+            </a>
+          </li>
+          <li>
+            <strong>Localidade:</strong> Porto Seguro, Bahia, Brasil
+          </li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Layout>

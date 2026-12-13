@@ -13,20 +13,36 @@ import FAQ from "../components/FAQ";
 import OurServicesDetails from "../components/OurServicesDetails.astro";
 import maianaAvatar from "../assets/maiana-avatar.jpg";
 import faqImage from "../assets/faqimage.png";
+import { faqData } from "../data/faq";
 
 const optimizedMaianaAvatar = await getImage({ src: maianaAvatar });
 const optimizedFaqImage = await getImage({ src: faqImage });
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqData.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
 ---
 
-<Layout>
+<Layout structuredData={[faqSchema]}>
   <Header client:load />
-  <Hero />
-  <TripAwards />
-  <OurServices />
-  <ServiceRegion />
-  <Destinations />
-  <OurServicesDetails />
-  <Reviews maianaAvatar={optimizedMaianaAvatar} client:load />
-  <FAQ faqImage={optimizedFaqImage} client:load />
+  <main>
+    <Hero />
+    <TripAwards />
+    <OurServices />
+    <ServiceRegion />
+    <Destinations />
+    <OurServicesDetails />
+    <Reviews maianaAvatar={optimizedMaianaAvatar} client:visible />
+    <FAQ faqImage={optimizedFaqImage} client:visible />
+  </main>
   <Footer />
 </Layout>
