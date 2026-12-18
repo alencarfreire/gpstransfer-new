@@ -4,6 +4,7 @@ import {
   GoogleTagmanager,
   GoogleTagmanagerNoscript,
 } from "@digi4care/astro-google-tagmanager";
+import MobileStickyCTA from "../components/ui/MobileStickyCTA.astro";
 
 interface Props {
   title?: string;
@@ -112,8 +113,9 @@ const jsonLdItems = [localBusinessSchema, ...structuredData];
     />
   </head>
 
-  <body>
+  <body class="pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0">
     <GoogleTagmanagerNoscript id="GTM-5ZL5QX3" />
     <slot />
+    <MobileStickyCTA />
   </body>
 </html>
