@@ -109,6 +109,13 @@ const locals = [
             <Image
               src={local.imagem}
               alt={`Transfer privativo para ${local.name}`}
+              width={1200}
+              widths={[480, 768, 1200]}
+              sizes="(max-width: 640px) calc(100vw - 40px), 600px"
+              quality={70}
+              format="webp"
+              loading="lazy"
+              decoding="async"
               class="max-h-[400px] h-[360px] w-full object-cover rounded-2xl mb-5 mt-5 max-md:h-[300px]"
             />
             <h3 class="text-title-3 font-semibold max-md:text-mobile-title-1 mb-2">
